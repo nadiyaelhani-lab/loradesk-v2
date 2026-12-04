@@ -1,0 +1,179 @@
+:root {
+  --soil: #593723;
+  --ink: #352419;
+  --background: #fbf7ef;
+  --white: #fff;
+  --sand: #f2e5d3;
+  --sun: #fff0b8;
+  --gold: #f5cd62;
+  --border: #9c7857;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  padding: 1rem max(0.75rem, calc((100% - 78.5rem) / 2));
+  background: var(--soil);
+  color: var(--white);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+nav, .section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+nav { margin-top: 0.75rem; }
+nav a { color: inherit; }
+.section-heading { justify-content: space-between; }
+
+main {
+  max-width: 80rem;
+  margin: auto;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+main section, .plant-grid article {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+main section[aria-labelledby="weather-title"] {
+  background: var(--sun);
+}
+
+[aria-labelledby="stock-title"] > div, .filters, .plant-grid, .form-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+[aria-labelledby="stock-title"] > div > div, .plant-form {
+  padding: 0.75rem;
+  background: var(--sand);
+  border-radius: 0.5rem;
+}
+
+#reference-count, #unit-count, #stock-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input, select, button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+input, select { width: 100%; min-width: 0; }
+
+#add-plant {
+  display: inline-block;
+  background: var(--soil);
+  color: var(--white);
+  text-decoration: none;
+}
+
+button:disabled { background: var(--background); }
+form, form button, .plant-grid button, #inventory-status { margin-top: 0.75rem; }
+
+.category-tag {
+  display: table;
+  margin: 0.3rem 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--sand);
+  color: var(--soil);
+  font-size: 0.875rem;
+}
+
+.badge {
+  display: table;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.3rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+footer { padding: 1rem; text-align: center; }
+
+@media (min-width: 768px) {
+  [aria-labelledby="stock-title"] > div, .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plant-grid, .form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  main { grid-template-columns: 3fr 2fr; align-items: start; }
+  .inventory { grid-column: 1 / -1; }
+  .plant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+#show-more {
+  margin-top: 0.75rem;
+}
+
+.plant-grid img {
+  display: block;
+  width: 100%;
+  height: 8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+#plant-dialog {
+  width: min(38rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: var(--ink);
+}
+
+#plant-dialog .plant-form {
+  margin: 0;
+  padding: 1rem;
+}
+
+#plant-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.field-error {
+  display: block;
+  color: #8b3024;
+}
